@@ -1,0 +1,31 @@
+# Simple Cashier System - Version 1.0
+# Developed by: [Your Name]
+
+total_sales = 0  # Accumulator for daily sales
+
+print("--- SMART CASHIER SYSTEM ---")
+print("Instructions: Enter price in USD. Enter 0 to close the day and exit.")
+
+while True:
+    # Get user input
+    user_input = input("\nEnter price in USD: ")
+    
+    # Convert input to integer
+    price = int(user_input)
+    
+    # Check for exit condition
+    if price == 0:
+        print("\n" + "="*40)
+        print(f"📊 DAILY TOTAL SALES: {total_sales:,} IQD")
+        print("✅ Register closed successfully. Goodbye!")
+        print("="*40)
+        break  # Exit the loop
+    
+    # Convert USD to IQD (Exchange rate: 1450)
+    customer_total = price * 1450
+    
+    # Update total sales accumulator
+    total_sales = total_sales + customer_total
+    
+    # Print result for the current customer
+    print(f"💰 Customer Total: {customer_total:,} IQD")
